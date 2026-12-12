@@ -1,0 +1,23 @@
+{
+  ".gitignore": "7bc3806c1fb7301b534d6740bad59e4709615c4778abf87837909f00c0d7cecc",
+  "PAPER_NOTES.md": "eff14574ed879b229933c81af89ddd23042d010f480c5770d7feca9d5766d792",
+  "data/cases.json": "0a0fe5877d35fef746352c31e05af8d24415bbcab64fcefdfa715f3da749d102",
+  "environment/runtime.json": "08c04a2379aad9dd06ceaae974c258076c6764020be414331d70c8a5107ee5be",
+  "study/PROTOCOL.md": "36bf1a63d889744f46d2cdcac34de664d1ec83518e80b1c8644cabd91665fea7",
+  "study/analyze.py": "596d857b22516d9a7ba96f8f5fb1a05ff2db511e7f4a952a38e2156c4a7dd786",
+  "study/run.py": "9640e308f5c4522b58e459b2ad7c6221091d2a4e19b74786a5583062f348bb53",
+  "vendor/LICENSE": "9fb9e01f0a992dd242b3c50ef17bcbf075c81598ec2be39597aae45d00bf510d",
+  "vendor/SOURCE.json": "9708021b9a6464e95df348204cd843bc0e1ef856daf2b7d92433b1f60e47dbde",
+  "vendor/estimation-models/input_vector_port/input_vector_port_info.txt": "4613ad3f1614f17619a5488516dee9aaa28c18193384af8bbbfbc5f859749ac6",
+  "vendor/estimation-models/input_vector_port/input_vector_port_model.pt": "6eff2420f1d5efcffea4ec7cd5f7480b1486052f91fea56768ef9280e549b997",
+  "vendor/estimation-models/output_vector_port/output_vector_port_model.pt": "fcbbaee0c2635f50e9f1d6331b846200d327d16dfa2c38300da7ceb497f7e69e",
+  "vendor/estimation-models/output_vector_port/output_vector_port_model_info.txt": "0734f907f59334d48c368c7f75ff280cf62bd1c61cc406c284020fb70fc4b869",
+  "vendor/estimation-models/processing_element/processing_element_model.pt": "d0c5e278c7cc855948632700ee843e823dbb5cb252cc79337d35db1c86e94113",
+  "vendor/estimation-models/processing_element/processing_element_model_info.txt": "693fcb7227a4bc6b82ce78be05548b370e544f7eee1da2b83ebb244d816f958a",
+  "vendor/estimation-models/switch/switch_model.pt": "c6277baf0df7fc7d24f78799f5d9bb2ebc9458f7ad14ac689a6a83358475adf2",
+  "vendor/estimation-models/switch/switch_model_info.txt": "df0160bf14604c819812938c2afb3a5a689bece1f7392ec5fa227135434b49ea",
+  "vendor/include/dsa/arch/estimation.h": "2258bad0f50df699daac95437e05e729f2063d1a8ee52e09ea929eb747cd0295",
+  "vendor/src/arch/estimation.cpp": "329443ccc60b5d81b0a0d2d61b9bc7cc325fb39d881f17126d6aa4e4c79e56d5",
+  "vendor/src/core/singleton.cpp": "5f7863a60a74cc6e406b919d85794768038b2876717840a6b28533d70dc433e1",
+  "vendor/src/mapper/pass/resource_estimator.h": "1116676bfcaf9038f8be162e6131e04a740304821c54a07d285b515e2f93170a"
+}
