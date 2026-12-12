@@ -1,0 +1,4 @@
+vendor/** -text
+results/** -text
+data/** -text
+environment/** -text

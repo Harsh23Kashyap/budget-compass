@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "exact_bytes": true,
+  "records": 2160,
+  "method": "Second independent CPU checkpoint execution; no first-output replacement"
+}

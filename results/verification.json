@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "actual_prediction_records": 2160,
+  "projection_KKT_checks": 2160,
+  "hypothetical_capacity_reviews": 6480,
+  "aggregate_blocks": 5,
+  "independent_of_analyzer": true,
+  "no_physical_ground_truth": true
+}

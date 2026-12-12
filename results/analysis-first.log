@@ -1,0 +1,230 @@
+{
+  "scope": "Authored feature-grid diagnostic of four released FPGA surrogate components. No synthesis labels or physical feasibility/accuracy result.",
+  "all": {
+    "cases": 2160,
+    "raw_accounting_pass": 208,
+    "clamp_accounting_pass": 208,
+    "project_accounting_pass": 2160,
+    "negative_output_cases": 0,
+    "mean_absolute_raw_residual": 14.445820003527182,
+    "max_absolute_raw_residual": 74.64528465270996,
+    "mean_projection_l2": 8.658271561160765,
+    "budget_decisions": {
+      "0.95": {
+        "raw_accept": 17,
+        "clamp_accept": 17,
+        "project_accept": 17,
+        "raw_project_differ": 0,
+        "review": {
+          "accept": 17,
+          "reject": 2143,
+          "needs_review": 0
+        }
+      },
+      "1": {
+        "raw_accept": 2160,
+        "clamp_accept": 2160,
+        "project_accept": 17,
+        "raw_project_differ": 2143,
+        "review": {
+          "accept": 17,
+          "reject": 0,
+          "needs_review": 2143
+        }
+      },
+      "1.05": {
+        "raw_accept": 2160,
+        "clamp_accept": 2160,
+        "project_accept": 1889,
+        "raw_project_differ": 271,
+        "review": {
+          "accept": 208,
+          "reject": 0,
+          "needs_review": 1952
+        }
+      }
+    }
+  },
+  "by_model": {
+    "input_vector_port": {
+      "cases": 864,
+      "raw_accounting_pass": 24,
+      "clamp_accounting_pass": 24,
+      "project_accounting_pass": 864,
+      "negative_output_cases": 0,
+      "mean_absolute_raw_residual": 15.938898086547852,
+      "max_absolute_raw_residual": 34.46116638183594,
+      "mean_projection_l2": 9.202327100854461,
+      "budget_decisions": {
+        "0.95": {
+          "raw_accept": 0,
+          "clamp_accept": 0,
+          "project_accept": 0,
+          "raw_project_differ": 0,
+          "review": {
+            "accept": 0,
+            "reject": 864,
+            "needs_review": 0
+          }
+        },
+        "1": {
+          "raw_accept": 864,
+          "clamp_accept": 864,
+          "project_accept": 0,
+          "raw_project_differ": 864,
+          "review": {
+            "accept": 0,
+            "reject": 0,
+            "needs_review": 864
+          }
+        },
+        "1.05": {
+          "raw_accept": 864,
+          "clamp_accept": 864,
+          "project_accept": 864,
+          "raw_project_differ": 0,
+          "review": {
+            "accept": 24,
+            "reject": 0,
+            "needs_review": 840
+          }
+        }
+      }
+    },
+    "output_vector_port": {
+      "cases": 432,
+      "raw_accounting_pass": 36,
+      "clamp_accounting_pass": 36,
+      "project_accounting_pass": 432,
+      "negative_output_cases": 0,
+      "mean_absolute_raw_residual": 22.3722237834224,
+      "max_absolute_raw_residual": 56.134124755859375,
+      "mean_projection_l2": 12.916609423729486,
+      "budget_decisions": {
+        "0.95": {
+          "raw_accept": 0,
+          "clamp_accept": 0,
+          "project_accept": 0,
+          "raw_project_differ": 0,
+          "review": {
+            "accept": 0,
+            "reject": 432,
+            "needs_review": 0
+          }
+        },
+        "1": {
+          "raw_accept": 432,
+          "clamp_accept": 432,
+          "project_accept": 0,
+          "raw_project_differ": 432,
+          "review": {
+            "accept": 0,
+            "reject": 0,
+            "needs_review": 432
+          }
+        },
+        "1.05": {
+          "raw_accept": 432,
+          "clamp_accept": 432,
+          "project_accept": 348,
+          "raw_project_differ": 84,
+          "review": {
+            "accept": 36,
+            "reject": 0,
+            "needs_review": 396
+          }
+        }
+      }
+    },
+    "processing_element": {
+      "cases": 648,
+      "raw_accounting_pass": 109,
+      "clamp_accounting_pass": 109,
+      "project_accounting_pass": 648,
+      "negative_output_cases": 0,
+      "mean_absolute_raw_residual": 9.411328799930619,
+      "max_absolute_raw_residual": 53.25038146972656,
+      "mean_projection_l2": 6.440314049253076,
+      "budget_decisions": {
+        "0.95": {
+          "raw_accept": 0,
+          "clamp_accept": 0,
+          "project_accept": 0,
+          "raw_project_differ": 0,
+          "review": {
+            "accept": 0,
+            "reject": 648,
+            "needs_review": 0
+          }
+        },
+        "1": {
+          "raw_accept": 648,
+          "clamp_accept": 648,
+          "project_accept": 0,
+          "raw_project_differ": 648,
+          "review": {
+            "accept": 0,
+            "reject": 0,
+            "needs_review": 648
+          }
+        },
+        "1.05": {
+          "raw_accept": 648,
+          "clamp_accept": 648,
+          "project_accept": 561,
+          "raw_project_differ": 87,
+          "review": {
+            "accept": 109,
+            "reject": 0,
+            "needs_review": 539
+          }
+        }
+      }
+    },
+    "switch": {
+      "cases": 216,
+      "raw_accounting_pass": 39,
+      "clamp_accounting_pass": 39,
+      "project_accounting_pass": 216,
+      "negative_output_cases": 0,
+      "mean_absolute_raw_residual": 7.724173722443758,
+      "max_absolute_raw_residual": 74.64528465270996,
+      "mean_projection_l2": 4.619246212971601,
+      "budget_decisions": {
+        "0.95": {
+          "raw_accept": 17,
+          "clamp_accept": 17,
+          "project_accept": 17,
+          "raw_project_differ": 0,
+          "review": {
+            "accept": 17,
+            "reject": 199,
+            "needs_review": 0
+          }
+        },
+        "1": {
+          "raw_accept": 216,
+          "clamp_accept": 216,
+          "project_accept": 17,
+          "raw_project_differ": 199,
+          "review": {
+            "accept": 17,
+            "reject": 0,
+            "needs_review": 199
+          }
+        },
+        "1.05": {
+          "raw_accept": 216,
+          "clamp_accept": 216,
+          "project_accept": 116,
+          "raw_project_differ": 100,
+          "review": {
+            "accept": 39,
+            "reject": 0,
+            "needs_review": 177
+          }
+        }
+      }
+    }
+  }
+}
