@@ -1,0 +1,19 @@
+# Prospective resource-accounting study
+
+Frozen before checkpoint inference or scoring. No tuning or outcome-dependent case removal.
+
+Question: How often do the four pinned released FPGA resource predictors return estimates outside the nonnegative LUT-accounting cone, and what would a conventional projection change in explicitly hypothetical capacity reviews?
+
+Source: PolyArch/dsa-framework273e141a519d12138ee0fbc9743059d13e9b5a64; scheduler submodule d0dd8163c336d2909c1aa11784e312cfdc7b3256. Preserve original files and BSD license. Run actual released TorchScript on CPU, eval/inference mode, one float32 feature vector at a time, fixed one thread. Record all raw outputs in append-only JSONL, refuse overwrite. Validate known output shape/finiteness before analysis; any unsupported model stops the registered run rather than substituting a predictor.
+
+Grid: All Cartesian combinations in data/cases.json. The dimensions mirror the original wrapper order; values are authored stress inputs, not a released test split or guaranteed training-domain points. Switch: input/output links1,2,4; depth0,2,8; static0,1; granularity8,16; datawidth32,64. Processing element: links1,2,4; original output-buffer field fixed0; flow flag0,1; depth0,2,8; registers0,4,16; datawidth32,64; granularity8,16. Output port: links1,2,4; depth0,2,8; stated0,1; discard0,1; buswidth32,64; padded0,1. Input port additionally repeat0,1 and broadcast0,1 in its original feature order. No DFG, scheduling legality or synthesis execution is inferred from these vectors.
+
+Primary: raw accounting failures where any output < −1e−6 or |total−logic−RAM| > max(1 LUT,1e−4 * max(|total|,|logic|+|RAM|)). Report all counts by model and residual distributions. These are fixed-grid diagnostics, not prevalence/accuracy estimates; no bootstrap or confidence interval.
+
+Candidate: ordinary Euclidean projection of (total,logic,RAM) onto total=logic+RAM with all three nonnegative; separately clamp FF to >=0. Enumerate interior, each boundary ray and origin and choose minimum squared distance; deterministic tie order. Baseline: clamp every output to zero only. Report accounting pass rate and displacement for both. Satisfying an imposed identity is an algebraic result, not evidence of lower synthesis error. Preserve raw predictor outputs unchanged.
+
+Budget-review extension: per raw record define an explicitly hypothetical resource-capacity family. Positive nominal budget per component is max(1,abs(raw estimate)); multiply all four by0.95,1,1.05. Inclusive<= bound. Record which raw/clamped/projected budget decisions agree or differ. Review policy: accept only if raw and projected estimates both fit and raw passes the accounting gate; reject if both fail; otherwise needs review. This is an authored conservative decision rule, not a calibrated safety certificate. Compare against raw-only, clamp-only, projected-only and reject-all. Do not count an abstention as a correct decision: no physical ground truth exists.
+
+Independent verification: reconstruct input order from vendored wrapper and cases; verify four checkpoint hashes; exact closed-form projection/KKT alternative; check every raw output, projection, decision and aggregate. Fresh CPU rerun to a new file, all numerical records compared, keeping original output unchanged. No retraining, no synthesis/accuracy claim and no changing the grid or tolerance after first results.
+
+Application: Budget Compass. Show the actual raw predictions, accounting residual and conventional projection side by side; allow hypothetical capacity review and export with explicit absence of synthesis truth. Concise opening, model-aware vector controls, diagrams, numeric tables and source-bound notes. Preserve first failures, uncertain outcomes, original source and scientific evidence. No outreach.

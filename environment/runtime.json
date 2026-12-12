@@ -1,0 +1,6 @@
+{
+  "python": "3.12.12",
+  "torch": "2.2.2",
+  "execution": "CPU float32; torch.set_num_threads(1); no MPS/GPU",
+  "reuse": "Existing isolated majid-sarrafzadeh .venv; no package mutation"
+}

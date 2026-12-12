@@ -1,0 +1,18 @@
+{
+  "framework": "273e141a519d12138ee0fbc9743059d13e9b5a64",
+  "scheduler": "d0dd8163c336d2909c1aa11784e312cfdc7b3256",
+  "files": {
+    "src/mapper/pass/resource_estimator.h": "1116676bfcaf9038f8be162e6131e04a740304821c54a07d285b515e2f93170a",
+    "src/arch/estimation.cpp": "329443ccc60b5d81b0a0d2d61b9bc7cc325fb39d881f17126d6aa4e4c79e56d5",
+    "include/dsa/arch/estimation.h": "2258bad0f50df699daac95437e05e729f2063d1a8ee52e09ea929eb747cd0295",
+    "src/core/singleton.cpp": "5f7863a60a74cc6e406b919d85794768038b2876717840a6b28533d70dc433e1",
+    "estimation-models/output_vector_port/output_vector_port_model_info.txt": "0734f907f59334d48c368c7f75ff280cf62bd1c61cc406c284020fb70fc4b869",
+    "estimation-models/output_vector_port/output_vector_port_model.pt": "fcbbaee0c2635f50e9f1d6331b846200d327d16dfa2c38300da7ceb497f7e69e",
+    "estimation-models/input_vector_port/input_vector_port_model.pt": "6eff2420f1d5efcffea4ec7cd5f7480b1486052f91fea56768ef9280e549b997",
+    "estimation-models/input_vector_port/input_vector_port_info.txt": "4613ad3f1614f17619a5488516dee9aaa28c18193384af8bbbfbc5f859749ac6",
+    "estimation-models/switch/switch_model.pt": "c6277baf0df7fc7d24f78799f5d9bb2ebc9458f7ad14ac689a6a83358475adf2",
+    "estimation-models/switch/switch_model_info.txt": "df0160bf14604c819812938c2afb3a5a689bece1f7392ec5fa227135434b49ea",
+    "estimation-models/processing_element/processing_element_model.pt": "d0c5e278c7cc855948632700ee843e823dbb5cb252cc79337d35db1c86e94113",
+    "estimation-models/processing_element/processing_element_model_info.txt": "693fcb7227a4bc6b82ce78be05548b370e544f7eee1da2b83ebb244d816f958a"
+  }
+}
