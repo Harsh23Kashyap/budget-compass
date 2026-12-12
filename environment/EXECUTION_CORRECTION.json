@@ -1,0 +1,8 @@
+{
+  "supersedes": "environment/runtime.json python field only",
+  "actual_python": "3.11.14",
+  "actual_torch": "2.2.2",
+  "recorded_before_checkpoint_load": true,
+  "reason": "Initial environment note assumed another project interpreter version; explicit interpreter query before inference established actual version. Original frozen note retained unchanged.",
+  "study_grid_or_analysis_change": false
+}
