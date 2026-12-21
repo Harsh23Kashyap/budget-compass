@@ -1,4 +1,296 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Budget Compass · Inspect a resource estimate</title><meta name="description" content="A practical review desk for four released FPGA resource predictors: inspect actual outputs, accounting projections and hypothetical budget sensitivity."><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head><body><a href="#desk" class="skip">Skip to resource review</a><header><a class="brand" href="#"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 1v28M1 15h28M7 23L23 7M8 8l15 15"/><circle cx="15" cy="15" r="10"/></svg>Budget Compass</a><nav aria-label="Main"><a href="#desk">Review</a><a href="#study">The study</a><button id="theme" aria-pressed="false">Dark theme</button></nav></header><main><section class="intro"><p class="kicker">FPGA resource models / Independent study by Harsh Kashyap</p><h1>A resource estimate<br>should <em>add up.</em></h1><div class="intro-bottom"><p>Four released predictors. Three LUT categories. One useful check before an estimate becomes a design decision.</p><div class="result"><strong>208 <span>/ 2,160</span></strong><p>raw predictions passed the registered accounting test.</p></div></div><div class="boundary"><b>Consistency is not accuracy.</b> Projection makes every record add up. Without synthesis labels, we cannot say it makes the estimates more accurate.</div></section>
-<section id="desk" tabindex="-1"><div class="heading"><p class="kicker">01 / Estimate review</p><h2>Follow the numbers.</h2><p>Explore actual CPU predictions on an authored feature grid. These inputs are not a released test split or proof of a synthesizable design.</p></div><p id="load" role="status">Loading saved predictions…</p><button id="retry" hidden>Retry evidence</button><div id="app" hidden><div class="model-buttons" role="group" aria-label="Predictor model"><button data-model="switch" aria-pressed="true">Switch <span>216</span></button><button data-model="processing_element" aria-pressed="false">Processing element <span>648</span></button><button data-model="output_vector_port" aria-pressed="false">Output port <span>432</span></button><button data-model="input_vector_port" aria-pressed="false">Input port <span>864</span></button></div><div class="workspace"><aside><h3>Choose an input</h3><div id="fields"></div><div class="case-nav"><button id="previous">← Previous</button><button id="next">Next →</button></div><p id="case-id" class="mono"></p><p class="small">Each field selects a saved prediction. Changing a field does not run a new model.</p></aside><div class="estimate"><div id="accounting" class="accounting" role="status"></div><h3>Total LUTs versus their parts</h3><p class="small">The two bars in each pair share the same scale. Hatch marks identify RAM LUTs. Projection changes estimates to satisfy total = logic + RAM, with nonnegative outputs.</p><div id="accounting-chart"></div><div class="table-wrap"><table><caption>Exact saved estimates and the conventional projection</caption><thead><tr><th>Resource</th><th>Raw</th><th>Clamp only</th><th>Projected</th></tr></thead><tbody id="values"></tbody></table></div><p id="displacement" class="small"></p></div></div>
-<div class="capacity"><div><p class="kicker">A hypothetical decision</p><h2>Does the answer change<br>near a capacity limit?</h2><p>These budgets are constructed around this raw prediction. They are not a real device. At 100%, raw estimates fit by construction.</p><div class="factors" role="group" aria-label="Hypothetical capacity factor"><button data-factor="0.95" aria-pressed="false">95%</button><button data-factor="1" aria-pressed="true">100%</button><button data-factor="1.05" aria-pressed="false">105%</button></div><p id="capacity-label" class="small"></p></div><div><div class="decision-grid" id="decisions"></div><div id="review" class="review-result" role="status"></div><p class="small">Review rule: accept only if both estimates fit and raw accounting passes; reject if both fail; otherwise request review. A review request is not a correctness win.</p></div></div><div class="note-row"><div><h3>Your review note</h3><p id="note-preview">No note saved for this input.</p><p class="small">Notes stay in this browser. Exports include the full selected evidence, budget and limitations.</p></div><div class="actions"><button id="edit">Edit note</button><button id="undo" disabled>Undo note change</button><button id="export" class="primary">Export review JSON ↗</button></div></div><p id="notice" role="status"></p></div></section>
-<section id="study"><div class="heading"><p class="kicker">02 / What the study found</p><h2>An accounting fix.<br>An open accuracy question.</h2><p>No raw output was negative, so zero-clamping changed nothing. Projection passed the imposed identity for all 2,160 records. At 5% hypothetical headroom, 271 raw/projected capacity decisions differed.</p></div><div id="study-chart"></div><div class="table-wrap"><table><caption>Registered fixed-grid accounting passes</caption><thead><tr><th>Model</th><th>Cases</th><th>Raw passes</th><th>Clamp passes</th><th>Projected passes</th></tr></thead><tbody id="study-table"></tbody></table></div><details><summary>What ran, and what did not?</summary><p>All four actual released TorchScript models ran on CPU, Torch 2.2.2, with 2,160 prospectively fixed feature vectors. A second execution reproduced every raw prediction byte for byte. An independent checker verified the projection's optimality conditions, all 6,480 hypothetical capacity reviews and every aggregate.</p><p>The predictors come from a later DSAGEN framework release, not a verified copy of the ISCA 2020 experiment. These are learned component-overhead outputs: the original processing-element wrapper adds functional-unit resources separately, and the original output-port wrapper applies additional scaling for a 64-bit bus. This desk does not claim to estimate a complete accelerator.</p><p>No full compiler, spatial scheduler, gem5, synthesis, timing closure or FPGA execution was run. The authored feature grid is not known to be within the training domain. There are no synthesis labels, so neither projected accuracy nor a physical feasibility result has been established.</p></details><details><summary>Projection and tolerance</summary><p>The raw accounting test permits total − logic − RAM residuals up to max(1 LUT, 0.01% of scale), and outputs no smaller than −10⁻⁶. The conventional Euclidean projection minimizes squared displacement while enforcing total = logic + RAM and nonnegative outputs. Flip-flops are clamped separately. This is standard constrained reconciliation, not a newly trained estimator.</p><p>Hypothetical capacity per resource is max(1, |raw estimate|) multiplied by 0.95, 1 or 1.05, with inclusive bounds. No confidence interval is reported for this designed grid. The next accuracy test needs held-out synthesized nodes, their per-category labels and a frozen evaluation plan.</p></details><details><summary>Paper, source and saved evidence</summary><p>Inspired by <a href="https://polyarch.cs.ucla.edu/papers/isca2020-daegen.pdf">DSAGEN: Synthesizing Programmable Spatial Accelerators</a>, Weng, Liu, Dadu, Wang, Shah and Nowatzki, ISCA 2020. All 14 pages were read. The paper's hardware results are the authors' measurements and were not reproduced here.</p><p><a href="https://github.com/PolyArch/dsa-scheduler/tree/d0dd8163c336d2909c1aa11784e312cfdc7b3256">Pinned source and predictors</a> · <a href="https://github.com/Harsh23Kashyap/budget-compass">Study repository and reproduction</a>. The vendored release retains the University of California BSD 2-clause license. This independent study is not affiliated with or endorsed by the authors.</p></details></section></main><footer><span>Budget Compass · Harsh Kashyap</span><a href="#">Back to top ↑</a></footer><dialog aria-labelledby="note-title"><form method="dialog"><p class="kicker">Personal review</p><h2 id="note-title">What needs another look?</h2><label for="note">Review note</label><textarea id="note" rows="6" maxlength="4000"></textarea><p class="small">Your note does not alter any study result.</p><div class="actions"><button value="cancel">Cancel</button><button id="save" value="save" class="primary">Save note</button></div></form></dialog><noscript>The explorer needs JavaScript. Read the full findings and saved results in the study repository.</noscript></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Budget Compass · Inspect a resource estimate</title>
+    <meta
+      name="description"
+      content="A practical review desk for four released FPGA resource predictors: inspect actual outputs, accounting projections and hypothetical budget sensitivity."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a href="#desk" class="skip">Skip to resource review</a>
+    <header>
+      <a class="brand" href="#"
+        ><svg viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M15 1v28M1 15h28M7 23L23 7M8 8l15 15" />
+          <circle cx="15" cy="15" r="10" /></svg
+        >Budget Compass</a
+      >
+      <nav aria-label="Main">
+        <a href="#desk">Review</a><a href="#study">The study</a
+        ><button id="theme" aria-pressed="false">Dark theme</button>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="kicker">
+          FPGA resource models / Independent study by Harsh Kashyap
+        </p>
+        <h1>A resource estimate<br />should <em>add up.</em></h1>
+        <div class="intro-bottom">
+          <p>
+            Compare total, logic and RAM LUT estimates from four released
+            predictors before using them in a design decision.
+          </p>
+          <div class="result">
+            <strong>208 <span>/ 2,160</span></strong>
+            <p>raw predictions passed the registered accounting test.</p>
+          </div>
+        </div>
+        <div class="boundary">
+          <b>Consistency is not accuracy.</b> Projection makes every record add
+          up. Without synthesis labels, we cannot say it makes the estimates
+          more accurate.
+        </div>
+      </section>
+      <section id="desk" tabindex="-1">
+        <div class="heading">
+          <p class="kicker">01 / Estimate review</p>
+          <h2>Review a saved estimate.</h2>
+          <p>
+            Explore actual CPU predictions on an authored feature grid. These
+            inputs are not a released test split or proof of a synthesizable
+            design.
+          </p>
+        </div>
+        <p id="load" role="status">Loading saved predictions…</p>
+        <button id="retry" hidden>Retry evidence</button>
+        <div id="app" hidden>
+          <div class="model-buttons" role="group" aria-label="Predictor model">
+            <button data-model="switch" aria-pressed="true">
+              Switch <span>216</span></button
+            ><button data-model="processing_element" aria-pressed="false">
+              Processing element <span>648</span></button
+            ><button data-model="output_vector_port" aria-pressed="false">
+              Output port <span>432</span></button
+            ><button data-model="input_vector_port" aria-pressed="false">
+              Input port <span>864</span>
+            </button>
+          </div>
+          <div class="workspace">
+            <div class="input-panel">
+              <h3>Choose an input</h3>
+              <div id="fields"></div>
+              <div class="case-nav">
+                <button id="previous">← Previous</button
+                ><button id="next">Next →</button>
+              </div>
+              <p id="case-id" class="mono"></p>
+              <p class="small">
+                Each field selects a saved prediction. Changing a field does not
+                run a new model.
+              </p>
+            </div>
+            <div class="estimate">
+              <div id="accounting" class="accounting" role="status"></div>
+              <h3>Total LUTs versus their parts</h3>
+              <p class="small">
+                The two bars in each pair share the same scale. Hatch marks
+                identify RAM LUTs. Projection changes estimates to satisfy total
+                = logic + RAM, with nonnegative outputs.
+              </p>
+              <div id="accounting-chart"></div>
+              <div
+                class="table-wrap"
+                role="region"
+                tabindex="0"
+                aria-label="Exact resource estimates"
+              >
+                <table>
+                  <caption>
+                    Exact saved estimates and the conventional projection
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Resource</th>
+                      <th>Raw</th>
+                      <th>Clamp only</th>
+                      <th>Projected</th>
+                    </tr>
+                  </thead>
+                  <tbody id="values"></tbody>
+                </table>
+              </div>
+              <p id="displacement" class="small"></p>
+            </div>
+          </div>
+          <div class="capacity">
+            <div>
+              <p class="kicker">A hypothetical decision</p>
+              <h2>Does the answer change<br />near a capacity limit?</h2>
+              <p>
+                These budgets are constructed around this raw prediction. They
+                are not a real device. At 100%, raw estimates fit by
+                construction.
+              </p>
+              <div
+                class="factors"
+                role="group"
+                aria-label="Hypothetical capacity factor"
+              >
+                <button data-factor="0.95" aria-pressed="false">95%</button
+                ><button data-factor="1" aria-pressed="true">100%</button
+                ><button data-factor="1.05" aria-pressed="false">105%</button>
+              </div>
+              <p id="capacity-label" class="small"></p>
+            </div>
+            <div>
+              <div class="decision-grid" id="decisions"></div>
+              <div id="review" class="review-result" role="status"></div>
+              <p class="small">
+                Review rule: accept only if both estimates fit and raw
+                accounting passes; reject if both fail; otherwise request
+                review. A review request is not a correctness win.
+              </p>
+            </div>
+          </div>
+          <div class="note-row">
+            <div>
+              <h3>Your review note</h3>
+              <p id="note-preview">No note saved for this input.</p>
+              <p class="small">
+                Notes stay in this browser. Exports include the full selected
+                evidence, budget and limitations.
+              </p>
+            </div>
+            <div class="actions">
+              <button id="edit">Edit note</button
+              ><button id="undo" disabled>Undo note change</button
+              ><button id="export" class="primary">
+                Export review JSON ↗
+              </button>
+            </div>
+          </div>
+          <p id="notice" role="status"></p>
+        </div>
+      </section>
+      <section id="study">
+        <div class="heading">
+          <p class="kicker">02 / What the study found</p>
+          <h2>An accounting fix.<br />An open accuracy question.</h2>
+          <p>
+            No raw output was negative, so zero-clamping changed nothing.
+            Projection passed the imposed identity for all 2,160 records. At 5%
+            hypothetical headroom, 271 raw/projected capacity decisions
+            differed.
+          </p>
+        </div>
+        <div id="study-chart"></div>
+        <div
+          class="table-wrap"
+          role="region"
+          tabindex="0"
+          aria-label="Registered accounting results"
+        >
+          <table>
+            <caption>
+              Registered fixed-grid accounting passes
+            </caption>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Cases</th>
+                <th>Raw passes</th>
+                <th>Clamp passes</th>
+                <th>Projected passes</th>
+              </tr>
+            </thead>
+            <tbody id="study-table"></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>What ran, and what did not?</summary>
+          <p>
+            All four actual released TorchScript models ran on CPU, Torch 2.2.2,
+            with 2,160 prospectively fixed feature vectors. A second execution
+            reproduced every raw prediction byte for byte. An independent
+            checker verified the projection's optimality conditions, all 6,480
+            hypothetical capacity reviews and every aggregate.
+          </p>
+          <p>
+            The predictors come from a later DSAGEN framework release, not a
+            verified copy of the ISCA 2020 experiment. These are learned
+            component-overhead outputs: the original processing-element wrapper
+            adds functional-unit resources separately, and the original
+            output-port wrapper applies additional scaling for a 64-bit bus.
+            This desk does not claim to estimate a complete accelerator.
+          </p>
+          <p>
+            No full compiler, spatial scheduler, gem5, synthesis, timing closure
+            or FPGA execution was run. The authored feature grid is not known to
+            be within the training domain. There are no synthesis labels, so
+            neither projected accuracy nor a physical feasibility result has
+            been established.
+          </p>
+        </details>
+        <details>
+          <summary>Projection and tolerance</summary>
+          <p>
+            The raw accounting test permits total − logic − RAM residuals up to
+            max(1 LUT, 0.01% of scale), and outputs no smaller than −10⁻⁶. The
+            conventional Euclidean projection minimizes squared displacement
+            while enforcing total = logic + RAM and nonnegative outputs.
+            Flip-flops are clamped separately. This is standard constrained
+            reconciliation, not a newly trained estimator.
+          </p>
+          <p>
+            Hypothetical capacity per resource is max(1, |raw estimate|)
+            multiplied by 0.95, 1 or 1.05, with inclusive bounds. No confidence
+            interval is reported for this designed grid. The next accuracy test
+            needs held-out synthesized nodes, their per-category labels and a
+            frozen evaluation plan.
+          </p>
+        </details>
+        <details>
+          <summary>Paper, source and saved evidence</summary>
+          <p>
+            Inspired by
+            <a href="https://polyarch.cs.ucla.edu/papers/isca2020-daegen.pdf"
+              >DSAGEN: Synthesizing Programmable Spatial Accelerators</a
+            >, Weng, Liu, Dadu, Wang, Shah and Nowatzki, ISCA 2020. All 14 pages
+            were read. The paper's hardware results are the authors'
+            measurements and were not reproduced here.
+          </p>
+          <p>
+            <a
+              href="https://github.com/PolyArch/dsa-scheduler/tree/d0dd8163c336d2909c1aa11784e312cfdc7b3256"
+              >Pinned source and predictors</a
+            >
+            ·
+            <a href="https://github.com/Harsh23Kashyap/budget-compass"
+              >Study repository and reproduction</a
+            >. The vendored release retains the University of California BSD
+            2-clause license. This independent study is not affiliated with or
+            endorsed by the authors.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>Budget Compass · Harsh Kashyap</span><a href="#">Back to top ↑</a>
+    </footer>
+    <dialog aria-labelledby="note-title">
+      <form method="dialog">
+        <p class="kicker">Personal review</p>
+        <h2 id="note-title">What needs another look?</h2>
+        <label for="note">Review note</label
+        ><textarea id="note" rows="6" maxlength="4000"></textarea>
+        <p class="small">Your note does not alter any study result.</p>
+        <p id="storage-status" class="small" role="status"></p>
+        <div class="actions">
+          <button value="cancel">Cancel</button
+          ><button id="save" value="save" class="primary">Save note</button>
+        </div>
+      </form>
+    </dialog>
+    <noscript
+      >The explorer needs JavaScript. Read the full findings and saved results
+      in the study repository.</noscript
+    >
+  </body>
+</html>
