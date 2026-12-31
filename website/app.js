@@ -367,9 +367,12 @@ function enableEvidence() {
   ))
     element.disabled = false;
 }
-async function load() {
+async function load(retrying = false) {
+  const retry = $("retry");
+  if (retry.getAttribute("aria-disabled") === "true") return;
+  if (retrying) retry.setAttribute("aria-disabled", "true");
   clearEvidence();
-  $("retry").hidden = true;
+  if (!retrying) retry.hidden = true;
   $("load").textContent = "Loading saved predictions…";
   try {
     const response = await fetch("evidence.json");
@@ -389,12 +392,16 @@ async function load() {
     enableEvidence();
     $("load").textContent =
       "2,160 actual saved CPU predictions · exact fresh replay · independent accounting and budget checks";
+    if (document.activeElement === retry) document.querySelector("[data-model].active, [data-model][aria-pressed=true]").focus({ preventScroll: true });
+    retry.hidden = true;
   } catch (error) {
     clearEvidence();
     $("load").textContent =
       `Evidence could not be loaded (${error.message}). Retry when the file is available. No substitute results are shown.`;
     $("retry").hidden = false;
+  } finally {
+    if (retrying) retry.removeAttribute("aria-disabled");
   }
 }
-$("retry").onclick = load;
+$("retry").onclick = () => load(true);
 load();
