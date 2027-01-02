@@ -404,4 +404,21 @@ async function load(retrying = false) {
   }
 }
 $("retry").onclick = () => load(true);
-load();
+
+const evidenceObserver = new IntersectionObserver(
+  (entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) startEvidence();
+  },
+  { rootMargin: "240px" },
+);
+let evidenceStarted = false;
+function startEvidence() {
+  if (evidenceStarted) return;
+  evidenceStarted = true;
+  evidenceObserver.disconnect();
+  load();
+}
+for (const id of ["desk", "study"]) evidenceObserver.observe($(id));
+document.querySelectorAll('a[href="#desk"], a[href="#study"]').forEach((link) => {
+  link.addEventListener("click", startEvidence);
+});
