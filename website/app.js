@@ -409,7 +409,6 @@ const evidenceObserver = new IntersectionObserver(
   (entries) => {
     if (entries.some((entry) => entry.isIntersecting)) startEvidence();
   },
-  { rootMargin: "240px" },
 );
 let evidenceStarted = false;
 function startEvidence() {
@@ -418,7 +417,8 @@ function startEvidence() {
   evidenceObserver.disconnect();
   load();
 }
-for (const id of ["desk", "study"]) evidenceObserver.observe($(id));
+for (const id of ["load", "study-chart"]) evidenceObserver.observe($(id));
+if (["#desk", "#study"].includes(location.hash)) startEvidence();
 document.querySelectorAll('a[href="#desk"], a[href="#study"]').forEach((link) => {
   link.addEventListener("click", startEvidence);
 });
